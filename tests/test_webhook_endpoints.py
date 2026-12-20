@@ -726,3 +726,35 @@ def test_unsuspended_tenant_can_access_webhookhub_again(
     assert restored_response.json()["name"] == (
         "Restored Tenant Endpoint"
     )
+
+
+def test_create_webhook_endpoint_with_future_expiring_api_key(
+    client,
+    api_key,
+    db_session,
+):
+    api_key_record = db_session.query(APIKey).filter_by(
+        key_hash=hash_api_key(api_key)
+    ).first()
+
+    assert api_key_record is not None
+
+    # Set expiry time in the future.
+    api_key_record.expires_at = (
+        datetime.now(timezone.utc) + timedelta(days=1)
+    )
+
+    db_session.flush()
+
+    response = client.post(
+        "/api/v1/endpoints",
+        headers={
+            "X-API-Key": api_key,
+        },
+        json={
+            "name": "Future Expiring Key Endpoint",
+            "url": "https://example.com/webhooks",
+        },
+    )
+
+    assert response.status_code == 201

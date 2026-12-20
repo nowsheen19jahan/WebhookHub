@@ -1,9 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.models.webhook_endpoint import WebhookEndpoint
-from app.repositories.webhook_endpoint_repository import (
-    create_webhook_endpoint,
-)
+
 from app.security.webhook_secrets import generate_webhook_secret
 from app.security.webhook_encryption import encrypt_secret
 

@@ -206,3 +206,31 @@ def test_valid_request_passes_both_checks():
 
     assert timestamp_valid is True
     assert signature_valid is True
+
+
+def test_timestamp_tolerance_boundaries():
+    current_time = 1800000000
+
+    # Exactly 300 seconds in the past: accepted.
+    assert is_timestamp_fresh(
+        str(current_time - 300),
+        current_time=current_time,
+    ) is True
+
+    # 301 seconds in the past: rejected.
+    assert is_timestamp_fresh(
+        str(current_time - 301),
+        current_time=current_time,
+    ) is False
+
+    # Exactly 300 seconds in the future: accepted.
+    assert is_timestamp_fresh(
+        str(current_time + 300),
+        current_time=current_time,
+    ) is True
+
+    # 301 seconds in the future: rejected.
+    assert is_timestamp_fresh(
+        str(current_time + 301),
+        current_time=current_time,
+    ) is False
