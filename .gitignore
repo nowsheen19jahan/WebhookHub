@@ -1,0 +1,31 @@
+# Environment variables
+.env
+.env.*
+
+# Allow the example template
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local learning experiments
+tests/*_demo.py
+tests/db_connection_check.py
